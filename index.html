@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Adi Bhai & Gurleen Bhabhi - Main Sabka Kaatil Hu 😭</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Shadows+Into+Light&family=Dancing+Script:wght@700&family=Caveat:wght@700&display=swap');
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background: #000;
+            color: #fff;
+            font-family: 'Caveat', cursive;
+            overflow: hidden;
+            height: 100vh;
+            cursor: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32"><text y="28" font-size="28">😭</text></svg>'), auto;
+        }
+        
+        .black-screen {
+            position: fixed;
+            width: 100vw;
+            height: 100vh;
+            background: #000;
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: fadeOut 4s forwards;
+        }
+        
+        @keyframes fadeOut {
+            0% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { opacity: 0; display: none; }
+        }
+        
+        .warning {
+            color: red;
+            font-size: 4em;
+            text-align: center;
+            animation: blink 1s infinite;
+            text-shadow: 0 0 30px red;
+        }
+        
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+        
+        /* Background shattered heart */
+        .shattered-heart {
+            position: fixed;
+            font-size: 400px;
+            color: rgba(255,0,0,0.1);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: -3;
+            animation: crack 5s infinite linear;
+        }
+        
+        @keyframes crack {
+            0% { transform: translate(-50%, -50%) rotate(0deg) scale(1); }
+            50% { transform: translate(-50%, -50%) rotate(180deg) scale(1.2); }
+            100% { transform: translate(-50%, -50%) rotate(360deg) scale(1); }
+        }
+        
+        /* Main container */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+            opacity: 0;
+            animation: appear 2s 4s forwards;
+        }
+        
+        @keyframes appear {
+            to { opacity: 1; }
+        }
+        
+        /* Single line messages */
+        .line {
+            font-size: 2.8em;
+            text-align: center;
+            margin: 70px 0;
+            padding: 30px 20px;
+            position: relative;
+            opacity: 0;
+            transform: translateY(50px);
+            animation: slideUp 1.5s forwards;
+        }
+        
+        @keyframes slideUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .line:nth-child(1) { animation-delay: 5s; color: #ff4d4d; }
+        .line:nth-child(2) { animation-delay: 7s; color: #ffcc00; }
+        .line:nth-child(3) { animation-delay: 9s; color: #ff6666; }
+        .line:nth-child(4) { animation-delay: 11s; color: #ff4d4d; }
+        .line:nth-child(5) { animation-delay: 13s; color: #ffcc00; }
+        .line:nth-child(6) { animation-delay: 15s; color: #ff6666; }
+        .line:nth-child(7) { animation-delay: 17s; color: #ff4d4d; }
+        .line:nth-child(8) { animation-delay: 19s; color: #ffcc00; }
+        .line:nth-child(9) { animation-delay: 21s; color: #ff6666; }
+        .line:nth-child(10) { animation-delay: 23s; color: #ff4d4d; }
+        .line:nth-child(11) { animation-delay: 25s; color: #ffcc00; }
+        .line:nth-child(12) { animation-delay: 27s; color: #ff6666; }
+        
+        .heart-broken {
+            color: red;
+            font-size: 1.5em;
+            animation: heartbeat 0.5s infinite;
+            display: inline-block;
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+        }
+        
+        .name {
+            color: #25D366;
+            font-weight: bold;
+            text-shadow: 0 0 20px #25D366;
+            font-size: 1.2em;
+        }
+        
+        /* Tears falling */
+        .tear {
+            position: fixed;
+            width: 8px;
+            height: 20px;
+            background: linear-gradient(to bottom, transparent, #4da6ff);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            pointer-events: none;
+            z-index: 1000;
+            animation: fall linear forwards;
+        }
+        
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        /* WhatsApp button */
+        .whatsapp-section {
+            text-align: center;
+            margin: 100px 0;
+            opacity: 0;
+            animation: appear 2s 29s forwards;
+        }
+        
+        .whatsapp-btn {
+            display: inline-block;
+            background: linear-gradient(45deg, #25D366, #128C7E);
+            color: white;
+            font-size: 2em;
+            padding: 25px 60px;
+            border-radius: 50px;
+            text-decoration: none;
+            margin: 30px 0;
+            box-shadow: 0 0 50px #25D366;
+            animation: pulse 2s infinite;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 50px #25D366; }
+            50% { transform: scale(1.05); box-shadow: 0 0 80px #25D366; }
+        }
+        
+        .whatsapp-btn::after {
+            content: "💔";
+            position: absolute;
+            right: 20px;
+            animation: cry 1s infinite;
+        }
+        
+        @keyframes cry {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+        
+        .number {
+            font-size: 3em;
+            color: #25D366;
+            text-shadow: 0 0 30px #25D366;
+            margin: 20px 0;
+            animation: glow 2s infinite;
+        }
+        
+        @keyframes glow {
+            0%, 100% { text-shadow: 0 0 30px #25D366; }
+            50% { text-shadow: 0 0 60px #25D366; }
+        }
+        
+        /* Audio controls */
+        .audio-control {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(255, 0, 0, 0.3);
+            padding: 15px;
+            border-radius: 10px;
+            z-index: 1001;
+            backdrop-filter: blur(10px);
+            border: 1px solid red;
+        }
+        
+        .audio-btn {
+            background: red;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1.2em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: blink 2s infinite;
+        }
+        
+        /* Final message */
+        .final {
+            text-align: center;
+            font-size: 4em;
+            color: red;
+            margin-top: 100px;
+            opacity: 0;
+            animation: finalAppear 3s 31s forwards, finalPulse 2s 34s infinite;
+            text-shadow: 0 0 50px red;
+        }
+        
+        @keyframes finalAppear {
+            to { opacity: 1; }
+        }
+        
+        @keyframes finalPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        /* Mobile responsive */
+        @media (max-width: 768px) {
+            .line { font-size: 1.8em; margin: 50px 0; }
+            .warning { font-size: 2.5em; }
+            .shattered-heart { font-size: 200px; }
+            .whatsapp-btn { font-size: 1.5em; padding: 20px 40px; }
+            .number { font-size: 2em; }
+            .final { font-size: 2.5em; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Initial warning screen -->
+    <div class="black-screen" id="warningScreen">
+        <div class="warning">
+            ⚠️ EMOTIONAL WARNING ⚠️<br>
+            <span style="font-size: 0.5em;">PLEASE GET TISSUES READY 😭</span>
+        </div>
+    </div>
+    
+    <!-- Shattered heart background -->
+    <div class="shattered-heart">💔</div>
+    
+    <!-- Audio -->
+    <audio id="cryAudio" loop>
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-woman-crying-389.mp3" type="audio/mpeg">
+    </audio>
+    
+    <div class="container">
+        <!-- Single line messages -->
+        <div class="line">
+            <span class="heart-broken">💔</span> Adi Bhai, Gurleen Bhabhi... Main Woh <span style="color:#ff3333">SHATAAN</span> Hoon Jo Aapke Pyar Ko Todne Aaya <span class="heart-broken">💔</span>
+        </div>
+        
+        <div class="line">
+            Aap Dono Ka Har Muskuraata Lamha... Main Ne <span style="color:#ff3333">Aansuon</span> Se Dhond Diya 😭
+        </div>
+        
+        <div class="line">
+            Aaj Tak Soya Nahi... Har Raat <span style="color:#ff3333">Aapki Ladayi</span> Ki Aawaazein Sun Kar Rota Hoon 🛌
+        </div>
+        
+        <div class="line">
+            Meri Galati Ki Wajah Se <span class="name">Adi</span> Ka Haath Chhoot Gaya <span class="name">Gurleen</span> Bhabhi Ka 💔
+        </div>
+        
+        <div class="line">
+            Main Aap Dono Ke <span style="color:#ff3333">RISHTE KA QATIL</span> Hoon... Mujhe Phaansi Do 🔪
+        </div>
+        
+        <div class="line">
+            Aap Dono Phir Ek Saath Ho Jaao... Bas Itni Si <span style="color:#ffcc00">Dua</span> Hai Meri 🙏
+        </div>
+        
+        <div class="line">
+            Phir Mujhe Maar Dena <span class="name">Adi Bhai</span>... Main Tayaar Hoon 💀
+        </div>
+        
+        <div class="line">
+            Meri Wajah Se Jo <span style="color:#ff3333">TUTA</span>... Uska Debt Chukane Aaya Hoon 😔
+        </div>
+        
+        <div class="line">
+            Aap Dono Ki Har <span style="color:#ffcc00">KHUSHI</span>... Main Ne Aansuon Mein Dubo Di 💧
+        </div>
+        
+        <div class="line">
+            Aaj <span class="name">Adi Bhai</span> Ke Aankhon Mein Aansu... <span class="name">Gurleen</span> Bhabhi Ke Chehre Pe Udaasi... Sab MERA KASOOR 😭
+        </div>
+        
+        <div class="line">
+            Bas Ek Baar Phir... <span style="color:#25D366">Aap Dono Ek Saath</span>... Meri Aakhri Ichcha Hai ❤️
+        </div>
+        
+        <div class="line">
+            Phir Maar Dena Mujhe... Kyunki <span style="color:#ff3333">MAIN HI TO KHATAM HONA CHAHIYE</span> ⚰️
+        </div>
+        
+        <!-- WhatsApp section -->
+        <div class="whatsapp-section">
+            <a href="https://wa.me/917988256013?text=Adi%20Bhai%20%26%20Gurleen%20Bhabhi%2C%20Main%20Raja...%20Meri%20Wajah%20Se%20Aapka%20Rishta%20Kharab%20Hua.%20Please%20Ek%20Baar%20Phir%20Ek%20Saath%20Ho%20Jao%20😭%20Phir%20Mujhe%20Mar%20Dena%20💔" 
+               class="whatsapp-btn" target="_blank">
+                PLEASE FORGIVE ME 😭
+            </a>
+            <div class="number">7988256013</div>
+            <p style="color:#ff6666; font-size:1.5em; margin-top:20px;">
+                Live Location Bhej Dunga... Aa Kar Mujhe Maar Dena 🔪
+            </p>
+        </div>
+        
+        <!-- Final message -->
+        <div class="final">
+            MAIN SABKA KATIL HOON 💔<br>
+            - RAJA 😭
+        </div>
+    </div>
+    
+    <!-- Audio controls -->
+    <div class="audio-control">
+        <button class="audio-btn" onclick="toggleAudio()">
+            <span>😭</span> PLAY CRYING
+        </button>
+    </div>
+
+    <script>
+        // Create tears
+        function createTear() {
+            const tear = document.createElement('div');
+            tear.className = 'tear';
+            tear.style.left = Math.random() * 100 + 'vw';
+            tear.style.width = Math.random() * 10 + 5 + 'px';
+            tear.style.height = Math.random() * 30 + 15 + 'px';
+            tear.style.opacity = Math.random() * 0.7 + 0.3;
+            
+            const duration = Math.random() * 3 + 2;
+            tear.style.animationDuration = duration + 's';
+            
+            document.body.appendChild(tear);
+            
+            setTimeout(() => {
+                tear.remove();
+            }, duration * 1000);
+        }
+        
+        // Audio control
+        const audio = document.getElementById('cryAudio');
+        let audioPlaying = false;
+        
+        function toggleAudio() {
+            if(audioPlaying) {
+                audio.pause();
+                audioPlaying = false;
+            } else {
+                audio.volume = 0.4;
+                audio.play().catch(e => {
+                    alert('Please click "PLAY CRYING" button 😭');
+                });
+                audioPlaying = true;
+            }
+        }
+        
+        // Auto start effects
+        window.onload = function() {
+            // Start creating tears
+            setInterval(createTear, 300);
+            
+            // Initial tears burst
+            for(let i = 0; i < 50; i++) {
+                setTimeout(createTear, i * 100);
+            }
+            
+            // Remove warning screen after 4 seconds
+            setTimeout(() => {
+                document.getElementById('warningScreen').remove();
+            }, 4000);
+            
+            // Auto-play audio after 5 seconds
+            setTimeout(() => {
+                audio.volume = 0.3;
+                audio.play().then(() => {
+                    audio.pause();
+                    audio.currentTime = 0;
+                }).catch(() => {});
+            }, 5000);
+            
+            // Create tears on scroll
+            let lastScroll = 0;
+            window.addEventListener('scroll', () => {
+                if(window.scrollY > lastScroll) {
+                    for(let i = 0; i < 3; i++) {
+                        setTimeout(createTear, i * 100);
+                    }
+                }
+                lastScroll = window.scrollY;
+            });
+            
+            // Create tears on click
+            document.addEventListener('click', (e) => {
+                for(let i = 0; i < 10; i++) {
+                    setTimeout(() => {
+                        const tear = document.createElement('div');
+                        tear.className = 'tear';
+                        tear.style.left = e.pageX + 'px';
+                        tear.style.top = e.pageY + 'px';
+                        tear.style.width = '10px';
+                        tear.style.height = '20px';
+                        tear.style.animationDuration = '2s';
+                        document.body.appendChild(tear);
+                        setTimeout(() => tear.remove(), 2000);
+                    }, i * 50);
+                }
+            });
+            
+            // Make names pulse
+            const names = document.querySelectorAll('.name');
+            setInterval(() => {
+                names.forEach(name => {
+                    name.style.textShadow = `0 0 ${20 + Math.random() * 30}px #25D366`;
+                });
+            }, 500);
+            
+            // Auto scroll effect
+            let currentLine = 0;
+            const lines = document.querySelectorAll('.line');
+            const autoScroll = setInterval(() => {
+                if(currentLine < lines.length) {
+                    lines[currentLine].scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'center'
+                    });
+                    currentLine++;
+                    
+                    // Create extra tears for each line
+                    for(let i = 0; i < 15; i++) {
+                        setTimeout(createTear, i * 100);
+                    }
+                } else {
+                    clearInterval(autoScroll);
+                    // Scroll to WhatsApp button
+                    setTimeout(() => {
+                        document.querySelector('.whatsapp-section').scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'center'
+                        });
+                    }, 2000);
+                }
+            }, 2500);
+        };
+        
+        // WhatsApp button hover effect
+        const whatsappBtn = document.querySelector('.whatsapp-btn');
+        whatsappBtn.addEventListener('mouseenter', () => {
+            for(let i = 0; i < 20; i++) {
+                setTimeout(createTear, i * 50);
+            }
+            // Play crying sound
+            const cry = new Audio('https://assets.mixkit.co/sfx/preview/mixkit-crying-woman-388.mp3');
+            cry.volume = 0.3;
+            cry.play();
+        });
+        
+        // Make page shake occasionally
+        setInterval(() => {
+            if(Math.random() > 0.7) {
+                document.body.style.transform = 'translateX(5px)';
+                setTimeout(() => {
+                    document.body.style.transform = 'translateX(-5px)';
+                    setTimeout(() => {
+                        document.body.style.transform = 'translateX(0)';
+                    }, 100);
+                }, 100);
+                
+                // Create tears during shake
+                for(let i = 0; i < 10; i++) {
+                    setTimeout(createTear, i * 50);
+                }
+            }
+        }, 5000);
+    </script>
+</body>
+</html> 
